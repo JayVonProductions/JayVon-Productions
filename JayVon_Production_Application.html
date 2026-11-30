@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -53,8 +52,6 @@ button, input, textarea, select {
     margin: auto;
 }
 
-/* NAVIGATION */
-
 nav {
     width: 100%;
     padding: 22px 5%;
@@ -79,8 +76,6 @@ nav img {
 .back-link:hover {
     color: #fff;
 }
-
-/* HERO */
 
 .hero {
     padding: 75px 0 45px;
@@ -119,8 +114,6 @@ nav img {
     font-size: 15px;
 }
 
-/* INFORMATION BOXES */
-
 .info-box {
     padding: 22px;
     border-radius: 12px;
@@ -152,8 +145,6 @@ nav img {
 .info-box p {
     color: #aaa;
 }
-
-/* FORM */
 
 .form-wrapper {
     padding-bottom: 90px;
@@ -280,8 +271,6 @@ select:invalid {
     line-height: 1.6;
 }
 
-/* DISCORD */
-
 .discord-card {
     display: flex;
     align-items: center;
@@ -315,8 +304,6 @@ select:invalid {
     text-decoration: underline;
 }
 
-/* SAFETY */
-
 .safety-list {
     list-style: none;
     margin-top: 15px;
@@ -340,8 +327,6 @@ select:invalid {
     font-weight: bold;
     margin-right: 10px;
 }
-
-/* CHECKBOXES */
 
 .check-list {
     display: flex;
@@ -367,8 +352,6 @@ select:invalid {
     accent-color: #0785e7;
     cursor: pointer;
 }
-
-/* SUBMIT */
 
 .submit-button {
     width: 100%;
@@ -417,8 +400,6 @@ select:invalid {
     color: #ff8585;
 }
 
-/* FOOTER */
-
 footer {
     padding: 30px 5%;
     border-top: 1px solid #202020;
@@ -436,8 +417,6 @@ footer a:hover {
     color: #0785e7;
 }
 
-/* HONEYPOT */
-
 .honey {
     position: absolute;
     left: -9999px;
@@ -445,8 +424,6 @@ footer a:hover {
     height: 0;
     overflow: hidden;
 }
-
-/* ANIMATION */
 
 @keyframes appear {
     from {
@@ -458,8 +435,6 @@ footer a:hover {
         transform: translateY(0);
     }
 }
-
-/* MOBILE */
 
 @media(max-width: 650px) {
     nav {
@@ -544,8 +519,6 @@ footer a:hover {
             <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
         </div>
 
-        <!-- SECTION 01 -->
-
         <section class="form-section">
 
             <div class="section-heading">
@@ -595,8 +568,6 @@ footer a:hover {
             </div>
 
         </section>
-
-        <!-- SECTION 02 -->
 
         <section class="form-section">
 
@@ -651,8 +622,6 @@ footer a:hover {
 
         </section>
 
-        <!-- SECTION 03 -->
-
         <section class="form-section">
 
             <div class="section-heading">
@@ -681,8 +650,6 @@ footer a:hover {
             </div>
 
         </section>
-
-        <!-- SECTION 04 -->
 
         <section class="form-section">
 
@@ -718,8 +685,6 @@ footer a:hover {
             </div>
 
         </section>
-
-        <!-- SECTION 05 -->
 
         <section class="form-section">
 
@@ -787,8 +752,6 @@ footer a:hover {
 
         </section>
 
-        <!-- SECTION 06 -->
-
         <section class="form-section">
 
             <div class="section-heading">
@@ -813,8 +776,6 @@ footer a:hover {
             </p>
 
         </section>
-
-        <!-- SECTION 07 -->
 
         <section class="form-section">
 
@@ -912,11 +873,6 @@ footer a:hover {
 </footer>
 
 <script>
-
-// ======================================
-// COUNTRY LIST
-// ======================================
-
 const countries = [
     "Afghanistan","Albania","Algeria","Andorra","Angola",
     "Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
@@ -967,11 +923,6 @@ countries.sort().forEach(country => {
     countrySelect.appendChild(option);
 });
 
-
-// ======================================
-// AGE-BASED POSITION OPTIONS
-// ======================================
-
 const ageInput = document.getElementById("age");
 const positionSelect = document.getElementById("position");
 const roleNote = document.getElementById("roleNote");
@@ -1012,11 +963,6 @@ function updateRoleOptions() {
 
 ageInput.addEventListener("input", updateRoleOptions);
 
-
-// ======================================
-// WRITTEN ANSWER VALIDATION
-// ======================================
-
 function validateWrittenAnswer(value) {
 
     const text = value.trim().toLowerCase();
@@ -1040,17 +986,11 @@ function validateWrittenAnswer(value) {
     return true;
 }
 
-
-// ======================================
-// FORM SUBMISSION
-// ======================================
-
 const form = document.getElementById("applicationForm");
 const submitButton = document.getElementById("submitButton");
 const formMessage = document.getElementById("formMessage");
 
-// Replace with your actual Formspree endpoint.
-const FORM_ENDPOINT = "YOUR_FORMSPREE_ENDPOINT";
+const FORM_ENDPOINT = "https://formspree.io/f/xaeoglje";
 
 form.addEventListener("submit", async function(event) {
 
@@ -1114,11 +1054,6 @@ form.addEventListener("submit", async function(event) {
         }
     }
 
-    if (FORM_ENDPOINT === "YOUR_FORMSPREE_ENDPOINT") {
-        showError("The application form has not been connected yet. Please try again later.");
-        return;
-    }
-
     submitButton.disabled = true;
     submitButton.textContent = "Submitting...";
 
@@ -1141,7 +1076,13 @@ form.addEventListener("submit", async function(event) {
             formMessage.textContent =
                 "Your application has been submitted successfully! Thank you for your interest in JayVon Productions. Please keep an eye on Discord for any updates.";
 
+            submitButton.disabled = true;
             submitButton.textContent = "Application Submitted";
+
+            formMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
 
         } else {
 
@@ -1171,7 +1112,6 @@ function showError(message) {
     });
 
 }
-
 </script>
 
 </body>
