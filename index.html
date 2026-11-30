@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JayVon Productions | Official Website</title>
+
+    <meta name="description" content="Welcome to JayVon Productions. Discover our Roblox films, series, entertainment projects and acting opportunities.">
+
+    <meta name="theme-color" content="#090b10">
+
+    <!-- GOOGLE ADSENSE -->
+    <!-- Add your AdSense verification script here after registering and receiving your code. -->
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090b10;
+            color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(9, 11, 16, 0.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 12px 25px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            width: 190px;
+            max-height: 48px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #aeb6c3;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links .apply-button {
+            background: #1688ed;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .nav-links .apply-button:hover {
+            background: #0875d4;
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            border: 1px solid #303744;
+            color: white;
+            font-size: 21px;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            min-height: 680px;
+            padding: 150px 25px 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    ellipse at 15% 30%,
+                    rgba(22,136,237,0.19),
+                    transparent 40%
+                ),
+                radial-gradient(
+                    ellipse at 85% 25%,
+                    rgba(228,71,82,0.13),
+                    transparent 40%
+                ),
+                linear-gradient(
+                    180deg,
+                    #0d111a,
+                    #090b10
+                );
+
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #75bcff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 7vw, 78px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #1688ed;
+        }
+
+        .hero p {
+            color: #aab3c1;
+            font-size: 16px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 13px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button,
+        .secondary-button {
+            padding: 13px 23px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .primary-button {
+            background: #1688ed;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background: #0875d4;
+            transform: translateY(-2px);
+        }
+
+        .secondary-button {
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .secondary-button:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            margin-top: 75px;
+            color: #6f7b8b;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 85px 25px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            color: #1688ed;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(28px, 4vw, 39px);
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            color: #929dab;
+            font-size: 14px;
+            margin-top: 12px;
+            max-width: 650px;
+            line-height: 1.8;
+        }
+
+
+        /* ABOUT PREVIEW */
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #aeb6c3;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 17px;
+        }
+
+        .about-text strong {
+            color: white;
+        }
+
+        .about-image {
+            min-height: 290px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.09);
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    rgba(22,136,237,0.25),
+                    transparent 50%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(228,71,82,0.18),
+                    transparent 50%
+                ),
+                #111722;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .about-image h3 {
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        .about-image span {
+            display: block;
+            color: #1688ed;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        .text-link {
+            display: inline-block;
+            color: #55aaff;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .text-link:hover {
+            color: white;
+        }
+
+
+        /* PRODUCTIONS */
+
+        .productions-section {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            background: #0c1018;
+        }
+
+        .production-card {
+            background: #111722;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 9px;
+            overflow: hidden;
+            max-width: 700px;
+            transition: 0.25s;
+        }
+
+        .production-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(22,136,237,0.4);
+        }
+
+        .production-cover {
+            height: 230px;
+            background:
+                radial-gradient(
+                    circle at 20% 50%,
+                    rgba(22,136,237,0.23),
+                    transparent 50%
+                ),
+                linear-gradient(
+                    120deg,
+                    #121e30,
+                    #17151d
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .production-cover h3 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .production-cover span {
+            display: block;
+            color: #75bcff;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-top: 10px;
+        }
+
+        .production-info {
+            padding: 25px;
+        }
+
+        .production-tag {
+            display: inline-block;
+            background: rgba(22,136,237,0.12);
+            color: #68b5ff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .production-info h3 {
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .production-info p {
+            color: #a1abba;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .coming-soon {
+            margin-top: 25px;
+            color: #7f8998;
+            font-size: 12px;
+        }
+
+
+        /* WHAT WE DO */
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .work-card {
+            background: #11151e;
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 8px;
+            padding: 25px;
+            transition: 0.2s;
+        }
+
+        .work-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(22,136,237,0.45);
+        }
+
+        .work-icon {
+            color: #1688ed;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .work-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .work-card p {
+            color: #929dab;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+
+        /* JOIN US */
+
+        .join-section {
+            background:
+                radial-gradient(
+                    ellipse at 80% 50%,
+                    rgba(22,136,237,0.12),
+                    transparent 45%
+                ),
+                #0d111a;
+
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .join-content {
+            max-width: 750px;
+            text-align: center;
+            margin: auto;
+        }
+
+        .join-content h2 {
+            font-size: clamp(30px, 5vw, 43px);
+            margin-bottom: 18px;
+        }
+
+        .join-content p {
+            color: #aab3c1;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .unpaid-notice {
+            margin-top: 23px;
+            padding: 16px 19px;
+            background: rgba(228,71,82,0.07);
+            border: 1px solid rgba(228,71,82,0.2);
+            border-radius: 6px;
+            color: #c4aeb1;
+            font-size: 12px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .unpaid-notice strong {
+            color: white;
+        }
+
+
+        /* SOCIAL LINKS */
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .social-links a {
+            padding: 11px 18px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 5px;
+            color: #c0c8d3;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            background: rgba(22,136,237,0.12);
+            border-color: #1688ed;
+            color: white;
+        }
+
+
+        /* ADVERTISEMENT SPACES */
+
+        .ad-container {
+            display: none;
+            max-width: 970px;
+            margin: 35px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .ad-container ins {
+            display: block;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #07090d;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 40px 20px 25px;
+            text-align: center;
+        }
+
+        footer img {
+            width: 165px;
+            max-height: 45px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin: 12px 0 20px;
+        }
+
+        .footer-links a {
+            color: #aeb6c3;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        footer p {
+            color: #707b89;
+            font-size: 11px;
+        }
+
+
+        /* ANIMATIONS */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .nav-container {
+                height: 68px;
+                padding: 10px 18px;
+            }
+
+            .logo img {
+                width: 160px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: #0c1018;
+                padding: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links .apply-button {
+                text-align: center;
+            }
+
+            .hero {
+                min-height: 610px;
+                padding: 130px 20px 80px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .section {
+                padding: 65px 20px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-image {
+                min-height: 220px;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <img src="JayVonTextLogo.png" alt="JayVon Productions">
+            </a>
+
+            <button class="menu-button" id="menuButton">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="index.html" class="active">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="#productions">Productions</a>
+
+                <a href="#join">Join Us</a>
+
+                <a href="JayVon_Production_Application.html" class="apply-button">
+                    Apply
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                Independent Entertainment & Productions
+            </span>
+
+            <h1>
+                Stories made in <span>Roblox.</span><br>
+                Made to be remembered.
+            </h1>
+
+            <p>
+                Welcome to JayVon Productions. A creative production
+                brand bringing original ideas to life through films,
+                series, challenges and entertainment.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#productions" class="primary-button">
+                    Explore Productions
+                </a>
+
+                <a href="about.html" class="secondary-button">
+                    About Us
+                </a>
+
+            </div>
+
+            <div class="scroll-indicator">
+                ↓ &nbsp; Discover JayVon Productions
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT -->
+
+    <section class="section about-section reveal">
+
+        <div class="about-text">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    Get to know us
+                </span>
+
+                <h2>More Than Just Videos.</h2>
+
+            </div>
+
+            <p>
+                JayVon Productions is an independent entertainment
+                and production brand founded by JayVon, also known
+                as SS_DEMON2 on Roblox.
+            </p>
+
+            <p>
+                From short films to future series and creative
+                projects, the goal is to turn ideas into something
+                people can watch, enjoy and remember.
+            </p>
+
+            <p>
+                We're building the brand one production at a time.
+            </p>
+
+            <a href="about.html" class="text-link">
+                Learn More About JayVon Productions →
+            </a>
+
+        </div>
+
+        <div class="about-image">
+
+            <div>
+                <h3>JAYVON<br>PRODUCTIONS</h3>
+                <span>BRINGING CREATIVITY TO LIFE</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ADVERTISEMENT SPACE -->
+
+    <!-- Add an approved AdSense ad unit here when ready. -->
+
+
+
+    <!-- PRODUCTIONS -->
+
+    <section class="productions-section" id="productions">
+
+        <div class="section reveal">
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    Our work
+                </span>
+
+                <h2>Productions</h2>
+
+                <p>
+                    A look at the projects created under
+                    JayVon Productions.
+                </p>
+
+            </div>
+
+
+            <div class="production-card">
+
+                <div class="production-cover">
+
+                    <div>
+
+                        <h3>JAYVON PRODUCTIONS</h3>
+
+                        <span>OUR FIRST SHORT FILM</span>
+
+                    </div>
+
+                </div>
+
+                <div class="production-info">
+
+                    <span class="production-tag">
+                        Short Film
+                    </span>
+
+                    <h3>Our First Production</h3>
+
+                    <p>
+                        Our first short film was filmed inside
+                        South Bronx: The Trenches on Roblox.
+                        It marked the beginning of JayVon
+                        Productions and its journey into
+                        creating original entertainment.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="coming-soon">
+                More projects and productions will be announced
+                as they become available.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- WHAT WE DO -->
+
+    <section class="section reveal">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                What we do
+            </span>
+
+            <h2>Ideas Turned Into Entertainment.</h2>
+
+            <p>
+                Different types of content, all under one brand.
+            </p>
+
+        </div>
+
+
+        <div class="work-grid">
+
+            <div class="work-card">
+
+                <div class="work-icon">▶</div>
+
+                <h3>Roblox Films</h3>
+
+                <p>
+                    Original short films and cinematic stories
+                    created within Roblox.
+                </p>
+
+            </div>
+
+
+            <div class="work-card">
+
+                <div class="work-icon">▣</div>
+
+                <h3>Roblox Series</h3>
+
+                <p>
+                    Stories that can continue beyond a single
+                    episode, with characters and plots to follow.
+                </p>
+
+            </div>
+
+
+            <div class="work-card">
+
+                <div class="work-icon">✦</div>
+
+                <h3>Creative Projects</h3>
+
+                <p>
+                    Challenges, entertainment videos and other
+                    creative ideas brought to life.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- JOIN US -->
+
+    <section class="join-section" id="join">
+
+        <div class="section reveal">
+
+            <div class="join-content">
+
+                <span class="section-label">
+                    Get involved
+                </span>
+
+                <h2>Be Part of a Production.</h2>
+
+                <p>
+                    Interested in acting in one of our Roblox films
+                    or other productions? Keep an eye out for
+                    opportunities to take part in upcoming projects.
+                </p>
+
+                <div class="unpaid-notice">
+
+                    <strong>Important:</strong>
+
+                    Acting and participation opportunities are
+                    currently unpaid. JayVon Productions is not
+                    offering salaries or paid positions at this time.
+                    Please only apply if you understand and agree
+                    to this arrangement.
+
+                </div>
+
+                <div class="hero-buttons">
+
+                    <a href="JayVon_Production_Application.html"
+                       class="primary-button">
+
+                        Acting Application
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SOCIALS -->
+
+    <section class="section reveal">
+
+        <div class="join-content">
+
+            <span class="section-label">
+                Stay connected
+            </span>
+
+            <h2>Follow the Journey.</h2>
+
+            <p>
+                Follow JayVon Productions and keep up with
+                announcements, projects and future releases.
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://www.youtube.com/@itsss_demon2"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    YouTube
+
+                </a>
+
+                <a href="https://www.tiktok.com/@itsss_demon2"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    TikTok
+
+                </a>
+
+                <a href="https://discord.gg/CNKrHp4dJx"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Discord
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACT -->
+
+    <section class="section reveal">
+
+        <div class="join-content">
+
+            <span class="section-label">
+                Get in touch
+            </span>
+
+            <h2>Have Something in Mind?</h2>
+
+            <p>
+                For business enquiries, collaborations or other
+                professional matters, contact JayVon Productions
+                through email.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="mailto:contactjayvon@gmail.com"
+                   class="primary-button">
+
+                    Contact Us
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <img src="JayVonTextLogo.png" alt="JayVon Productions">
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="#productions">Productions</a>
+
+            <a href="JayVon_Production_Application.html">
+                Acting Application
+            </a>
+
+            <a href="mailto:contactjayvon@gmail.com">
+                Contact
+            </a>
+
+        </div>
+
+        <p>
+            JayVon Productions — Bringing Creativity to Life.
+        </p>
+
+        <p style="margin-top: 8px;">
+            © <span id="year"></span> JayVon Productions.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuButton = document.getElementById("menuButton");
+
+        const navLinks = document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuButton.textContent = isOpen ? "×" : "☰";
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+
+        // CLOSE MOBILE MENU AFTER CLICKING
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("open");
+
+                menuButton.textContent = "☰";
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // SCROLL ANIMATIONS
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+
+        document.querySelectorAll(".reveal").forEach(section => {
+
+            observer.observe(section);
+
+        });
+
+    </script>
+
+</body>
+</html>

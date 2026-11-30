@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | JayVon Productions</title>
+
+    <meta name="description" content="Discover the story behind JayVon Productions, its founder, Roblox films, creative projects and future plans.">
+
+    <meta name="theme-color" content="#090b10">
+
+    <!-- GOOGLE ADSENSE -->
+    <!-- Add your AdSense verification code here after approval. -->
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #090b10;
+            color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+
+        /* NAVIGATION */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(9, 11, 16, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 12px 25px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            width: 190px;
+            max-height: 48px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #aeb6c3;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+
+        .apply-button {
+            background: #1688ed;
+            color: white !important;
+            padding: 10px 18px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .apply-button:hover {
+            background: #0875d4;
+        }
+
+        .menu-button {
+            display: none;
+            background: none;
+            border: 1px solid #303744;
+            color: white;
+            font-size: 21px;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            padding: 160px 25px 100px;
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    ellipse at 15% 30%,
+                    rgba(22,136,237,0.18),
+                    transparent 40%
+                ),
+                radial-gradient(
+                    ellipse at 85% 25%,
+                    rgba(228,71,82,0.12),
+                    transparent 40%
+                ),
+                linear-gradient(
+                    180deg,
+                    #0d111a,
+                    #090b10
+                );
+
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .hero-label {
+            color: #75bcff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 70px);
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #1688ed;
+        }
+
+        .hero p {
+            color: #aab3c1;
+            font-size: 15px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.9;
+        }
+
+
+        /* MAIN CONTENT */
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 75px 25px 90px;
+        }
+
+        .section {
+            margin-bottom: 65px;
+        }
+
+        .section-heading {
+            margin-bottom: 18px;
+        }
+
+        .section-label {
+            display: block;
+            color: #1688ed;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .section h2 {
+            font-size: 25px;
+            letter-spacing: -0.5px;
+            margin-bottom: 15px;
+        }
+
+        .section h2::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 22px;
+            background: #1688ed;
+            border-radius: 5px;
+            margin-right: 12px;
+            vertical-align: -3px;
+        }
+
+        .section p {
+            color: #aeb6c3;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 14px;
+            max-width: 850px;
+        }
+
+        .section strong {
+            color: white;
+        }
+
+
+        /* WHAT WE CREATE */
+
+        .creation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .creation-card {
+            background: #11151e;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 7px;
+            padding: 19px 20px;
+            color: #dce1e8;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .creation-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(22,136,237,0.45);
+        }
+
+        .creation-card span {
+            color: #1688ed;
+            margin-right: 10px;
+        }
+
+
+        /* MAIN FILMING LOCATION */
+
+        .location-card {
+            background:
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(22,136,237,0.14),
+                    transparent 45%
+                ),
+                #111722;
+
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 9px;
+            padding: 27px;
+            margin-top: 20px;
+        }
+
+        .location-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .location-card p {
+            margin-bottom: 0;
+        }
+
+
+        /* UNPAID NOTICE */
+
+        .notice {
+            background: rgba(228,71,82,0.07);
+            border: 1px solid rgba(228,71,82,0.22);
+            border-radius: 7px;
+            padding: 22px;
+            margin-top: 18px;
+        }
+
+        .notice p {
+            margin: 0;
+        }
+
+
+        /* CONTACT */
+
+        .contact-card {
+            background: #11151e;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 9px;
+            padding: 26px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .contact-card p {
+            color: #929dab;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .contact-button {
+            display: inline-block;
+            background: #1688ed;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .contact-button:hover {
+            background: #0875d4;
+            transform: translateY(-2px);
+        }
+
+
+        /* ADVERTISEMENT SPACE */
+
+        .ad-container {
+            display: none;
+            max-width: 970px;
+            margin: 35px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .ad-container ins {
+            display: block;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            background: #07090d;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 40px 20px 25px;
+            text-align: center;
+        }
+
+        footer img {
+            width: 165px;
+            max-height: 45px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin: 12px 0 20px;
+        }
+
+        .footer-links a {
+            color: #aeb6c3;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        footer p {
+            color: #707b89;
+            font-size: 11px;
+        }
+
+
+        /* ANIMATIONS */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            .nav-container {
+                height: 68px;
+                padding: 10px 18px;
+            }
+
+            .logo img {
+                width: 160px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: #0c1018;
+                padding: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.08);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links .apply-button {
+                text-align: center;
+            }
+
+            .hero {
+                padding: 135px 20px 75px;
+            }
+
+            main {
+                padding: 55px 20px 65px;
+            }
+
+            .creation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-card {
+                align-items: flex-start;
+            }
+
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+
+                <img src="JayVonTextLogo.png" alt="JayVon Productions">
+
+            </a>
+
+            <button class="menu-button" id="menuButton">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html" class="active">About</a>
+
+                <a href="index.html#productions">Productions</a>
+
+                <a href="index.html#join">Join Us</a>
+
+                <a href="JayVon_Production_Application.html" class="apply-button">
+                    Apply
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <span class="hero-label">
+            Get to know the brand
+        </span>
+
+        <h1>
+            About <span>JayVon</span> Productions
+        </h1>
+
+        <p>
+            A little about who we are, why the brand was created
+            and what we're working towards.
+        </p>
+
+    </section>
+
+
+
+    <main>
+
+
+        <!-- WHO WE ARE -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                The brand
+            </span>
+
+            <h2>Who We Are</h2>
+
+            <p>
+                JayVon Productions is an independent entertainment
+                and production brand focused on creating original
+                and entertaining content, including Roblox films,
+                series, challenges and other creative productions.
+            </p>
+
+            <p>
+                The goal is to bring ideas to life through storytelling,
+                creativity and entertainment while building a brand
+                that audiences can recognise and enjoy.
+            </p>
+
+        </section>
+
+
+
+        <!-- FOUNDER -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                The person behind it
+            </span>
+
+            <h2>Who Founded JayVon Productions?</h2>
+
+            <p>
+                JayVon Productions was founded by
+                <strong>JayVon</strong>, also known as
+                <strong>SS_DEMON2</strong> on Roblox.
+            </p>
+
+            <p>
+                As the founder and owner, JayVon established the
+                brand with a vision of creating an independent
+                production platform where creativity, entertainment
+                and storytelling come together.
+            </p>
+
+        </section>
+
+
+
+        <!-- WHY IT WAS CREATED -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                The beginning
+            </span>
+
+            <h2>Why Was JayVon Productions Created?</h2>
+
+            <p>
+                JayVon Productions was created to turn creative
+                ideas into entertainment. What began as a vision
+                grew into an ambition to produce original content,
+                develop exciting projects and create memorable
+                experiences for audiences.
+            </p>
+
+        </section>
+
+
+
+        <!-- FILMING LOCATION -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                Where it all started
+            </span>
+
+            <h2>Our Main Filming Location</h2>
+
+            <p>
+                JayVon Productions is currently focused primarily
+                on creating productions within the Roblox game
+                <strong>South Bronx: The Trenches</strong>.
+            </p>
+
+            <p>
+                This is where our first short film was filmed and
+                where many of our productions will be based.
+            </p>
+
+            <p>
+                However, our projects are not limited to one Roblox
+                experience. Depending on the production, we may
+                explore other Roblox games and environments that
+                suit the story or project.
+            </p>
+
+            <div class="location-card">
+
+                <h3>South Bronx: The Trenches</h3>
+
+                <p>
+                    The setting of our first short film and an
+                    important part of the beginning of JayVon
+                    Productions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- VISION -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                Looking ahead
+            </span>
+
+            <h2>Our Vision</h2>
+
+            <p>
+                To grow JayVon Productions into a recognised
+                entertainment brand known for its creativity,
+                originality and quality productions.
+            </p>
+
+        </section>
+
+
+
+        <!-- MISSION -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                What drives us
+            </span>
+
+            <h2>Our Mission</h2>
+
+            <p>
+                To bring original ideas to life, entertain audiences
+                and continuously develop creative projects that
+                people can enjoy.
+            </p>
+
+        </section>
+
+
+
+        <!-- WHAT WE CREATE -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                Our projects
+            </span>
+
+            <h2>What We Create</h2>
+
+            <p>
+                Our productions can take different forms.
+                Here's some of the content we aim to create.
+            </p>
+
+            <div class="creation-grid">
+
+                <div class="creation-card">
+                    <span>✦</span> Roblox Films
+                </div>
+
+                <div class="creation-card">
+                    <span>✦</span> Roblox Series
+                </div>
+
+                <div class="creation-card">
+                    <span>✦</span> Entertainment Videos
+                </div>
+
+                <div class="creation-card">
+                    <span>✦</span> Roblox Challenges
+                </div>
+
+                <div class="creation-card">
+                    <span>✦</span> Other Creative Productions
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PARTICIPATION -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                Getting involved
+            </span>
+
+            <h2>Taking Part in Productions</h2>
+
+            <p>
+                Interested in acting in one of our Roblox productions?
+                Applications may open for different projects,
+                depending on what we're working on.
+            </p>
+
+            <div class="notice">
+
+                <p>
+                    <strong>Please note:</strong> Acting and other
+                    participation opportunities are currently unpaid.
+                    JayVon Productions is not offering salaries or paid
+                    positions at this time. If that changes for a future
+                    project, the details will be made clear before
+                    anyone agrees to take part.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONTACT -->
+
+        <section class="section reveal">
+
+            <span class="section-label">
+                Get in touch
+            </span>
+
+            <h2>Contact</h2>
+
+            <div class="contact-card">
+
+                <div>
+
+                    <h3>Business Enquiries & Collaborations</h3>
+
+                    <p>
+                        For business enquiries, partnerships,
+                        collaborations or other professional matters,
+                        contact us by email.
+                    </p>
+
+                </div>
+
+                <a
+                    href="mailto:contactjayvon@gmail.com"
+                    class="contact-button"
+                >
+                    contactjayvon@gmail.com
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADVERTISEMENT SPACE -->
+        <!-- Add an approved AdSense ad unit here when ready. -->
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <img src="JayVonTextLogo.png" alt="JayVon Productions">
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="index.html#productions">Productions</a>
+
+            <a href="JayVon_Production_Application.html">
+                Acting Application
+            </a>
+
+            <a href="mailto:contactjayvon@gmail.com">
+                Contact
+            </a>
+
+        </div>
+
+        <p>
+            JayVon Productions — Bringing Creativity to Life.
+        </p>
+
+        <p style="margin-top: 8px;">
+            © <span id="year"></span> JayVon Productions.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuButton = document.getElementById("menuButton");
+
+        const navLinks = document.getElementById("navLinks");
+
+        menuButton.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuButton.textContent = isOpen ? "×" : "☰";
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("open");
+
+                menuButton.textContent = "☰";
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // SCROLL ANIMATIONS
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+
+        document.querySelectorAll(".reveal").forEach(section => {
+
+            observer.observe(section);
+
+        });
+
+    </script>
+
+</body>
+</html>

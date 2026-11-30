@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Production Application | JayVon Productions</title>
+<link rel="icon" href="JayVonLogo.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #090909;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "JAYVON";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(100px, 20vw, 260px);
+    font-weight: 900;
+    letter-spacing: 15px;
+    color: rgba(255,255,255,0.018);
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: -1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+.container {
+    width: min(900px, 92%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    width: 100%;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202020;
+    background: rgba(9,9,9,0.94);
+}
+
+nav img {
+    width: 175px;
+    object-fit: contain;
+}
+
+.back-link {
+    color: #aaa;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+/* HERO */
+
+.hero {
+    padding: 75px 0 45px;
+    text-align: center;
+    animation: appear .8s ease;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #292929;
+    border-radius: 30px;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 17px;
+}
+
+.hero h1 span {
+    color: #0785e7;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+    color: #999;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* INFORMATION BOXES */
+
+.info-box {
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.info-box strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.blue-box {
+    background: rgba(5,133,231,.08);
+    border: 1px solid rgba(5,133,231,.25);
+}
+
+.warning-box {
+    background: rgba(255,153,0,.06);
+    border: 1px solid rgba(255,153,0,.22);
+}
+
+.warning-box strong {
+    color: #ffb347;
+}
+
+.info-box p {
+    color: #aaa;
+}
+
+/* FORM */
+
+.form-wrapper {
+    padding-bottom: 90px;
+}
+
+.form-section {
+    background: #101010;
+    border: 1px solid #242424;
+    border-radius: 15px;
+    padding: 28px;
+    margin-bottom: 18px;
+    animation: appear .6s ease;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.section-number {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5,133,231,.13);
+    color: #0785e7;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+}
+
+.section-heading p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.field {
+    margin-bottom: 23px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: #0785e7;
+}
+
+.field-description {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    background: #181818;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #0785e7;
+    box-shadow: 0 0 0 3px rgba(5,133,231,.08);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #626262;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: #181818;
+    color: #fff;
+}
+
+select option:disabled {
+    color: #666;
+}
+
+select:invalid {
+    color: #777;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.role-note {
+    color: #888;
+    font-size: 12px;
+    margin-top: 9px;
+    line-height: 1.6;
+}
+
+/* DISCORD */
+
+.discord-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px;
+    border-radius: 10px;
+    background: #171b29;
+    border: 1px solid #303b59;
+    margin-bottom: 22px;
+}
+
+.discord-card img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.discord-card h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.discord-card p {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.discord-card a {
+    color: #8cafff;
+    text-decoration: underline;
+}
+
+/* SAFETY */
+
+.safety-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.safety-list li {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 10px 0;
+    border-bottom: 1px solid #242424;
+}
+
+.safety-list li:last-child {
+    border-bottom: none;
+}
+
+.safety-list li::before {
+    content: "•";
+    color: #0785e7;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* CHECKBOXES */
+
+.check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.check-item input {
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+    margin-top: 2px;
+    accent-color: #0785e7;
+    cursor: pointer;
+}
+
+/* SUBMIT */
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    background: #0785e7;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.submit-button:hover {
+    background: #0875c9;
+    transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-message {
+    display: none;
+    padding: 17px;
+    margin-top: 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.success {
+    display: block;
+    background: rgba(0,190,90,.08);
+    border: 1px solid rgba(0,190,90,.25);
+    color: #75e5a4;
+}
+
+.error {
+    display: block;
+    background: rgba(255,60,60,.08);
+    border: 1px solid rgba(255,60,60,.25);
+    color: #ff8585;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 5%;
+    border-top: 1px solid #202020;
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer a {
+    color: #aaa;
+}
+
+footer a:hover {
+    color: #0785e7;
+}
+
+/* HONEYPOT */
+
+.honey {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav img {
+        width: 140px;
+    }
+
+    .hero {
+        padding: 55px 0 35px;
+    }
+
+    .form-section {
+        padding: 21px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .discord-card {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">
+        <img src="JayVonTextLogo.png" alt="JayVon Productions">
+    </a>
+
+    <a href="index.html" class="back-link">← Back to website</a>
+</nav>
+
+<header class="hero container">
+    <div class="tag">JayVon Productions</div>
+
+    <h1>Production <span>Application.</span></h1>
+
+    <p>
+        Interested in being part of JayVon Productions?
+        Complete the application below and tell us a little about yourself,
+        your experience and what you could bring to our productions.
+    </p>
+</header>
+
+<main class="container form-wrapper">
+
+    <div class="info-box blue-box">
+        <strong>Before you apply</strong>
+        <p>
+            Applications are open to people aged 13 and above, provided they
+            meet Discord's minimum age requirement in their country.
+            Some production positions have an additional age requirement of 15+.
+            Please read the information below before submitting your application.
+        </p>
+    </div>
+
+    <div class="info-box warning-box">
+        <strong>Important: These are unpaid positions.</strong>
+        <p>
+            JayVon Productions does not currently offer payment for applying,
+            joining or participating in productions. You will never be charged
+            a fee to apply, keep a position or take part in a project.
+            Please do not apply expecting payment.
+        </p>
+    </div>
+
+    <form id="applicationForm">
+
+        <input type="hidden" name="_subject" value="New JayVon Productions Application">
+        <input type="hidden" name="Application Source" value="JayVon Productions Website">
+
+        <div class="honey" aria-hidden="true">
+            <label for="_gotcha">Leave this field empty</label>
+            <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- SECTION 01 -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">01</div>
+                <div>
+                    <h2>About You</h2>
+                    <p>Let's start with some basic information.</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="name">What should we call you? <span class="required">*</span></label>
+                <input type="text" id="name" name="Preferred Name" placeholder="Enter your name or preferred name" maxlength="50" required>
+            </div>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label for="age">How old are you? <span class="required">*</span></label>
+                    <input type="number" id="age" name="Age" placeholder="Your age" min="13" max="100" step="1" required>
+                    <p class="field-description">You must be at least 13 to apply.</p>
+                </div>
+
+                <div class="field">
+                    <label for="country">Country <span class="required">*</span></label>
+                    <select id="country" name="Country" required>
+                        <option value="" disabled selected>Select your country</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label for="roblox">Roblox username <span class="required">*</span></label>
+                <input type="text" id="roblox" name="Roblox Username" placeholder="Your actual Roblox username" maxlength="20" required>
+                <p class="field-description">Please enter your Roblox username, not your display name.</p>
+            </div>
+
+            <div class="field">
+                <label for="discord">Discord username <span class="required">*</span></label>
+                <input type="text" id="discord" name="Discord Username" placeholder="Enter your Discord username" maxlength="32" required>
+                <p class="field-description">
+                    Discord is required because it is our main communication platform.
+                    Enter your actual Discord username, not just your display name.
+                    Never provide your password.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- SECTION 02 -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">02</div>
+                <div>
+                    <h2>Position</h2>
+                    <p>Which area would you like to be involved in?</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="position">Which position are you applying for? <span class="required">*</span></label>
+
+                <select id="position" name="Position" required>
+                    <option value="" disabled selected>Select a position</option>
+                    <option value="Cameraman" disabled>Cameraman — 15+</option>
+                    <option value="Editor" disabled>Editor — 15+</option>
+                    <option value="Writer" disabled>Writer — 15+</option>
+                </select>
+
+                <p class="role-note" id="roleNote">
+                    Enter your age above to see which positions are available to you.
+                    All listed positions require applicants to be at least 15.
+                </p>
+            </div>
+
+            <div class="field">
+                <label for="experience">Do you have previous experience? <span class="required">*</span></label>
+                <select id="experience" name="Previous Experience" required>
+                    <option value="" disabled selected>Select an answer</option>
+                    <option value="Yes">Yes, I have experience</option>
+                    <option value="Some">I have a little experience</option>
+                    <option value="No">No, I'm just starting out</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="skills">What skills would you bring? <span class="required">*</span></label>
+                <textarea id="skills" name="Skills" placeholder="Tell us what you're good at and how you could contribute..." minlength="25" maxlength="1000" required></textarea>
+            </div>
+
+            <div class="field">
+                <label for="reason">Why do you want to join JayVon Productions? <span class="required">*</span></label>
+                <textarea id="reason" name="Reason for Applying" placeholder="Tell us why you're interested..." minlength="25" maxlength="1000" required></textarea>
+            </div>
+
+            <div class="field">
+                <label for="details">Tell us more about your experience <span class="required">*</span></label>
+                <textarea id="details" name="Experience Details" placeholder="If you have experience, describe it. If you don't, tell us what you'd like to learn..." minlength="25" maxlength="1200" required></textarea>
+            </div>
+
+        </section>
+
+        <!-- SECTION 03 -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">03</div>
+                <div>
+                    <h2>Availability</h2>
+                    <p>Let us know when you're generally available.</p>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="availability">How often are you available? <span class="required">*</span></label>
+                <select id="availability" name="Availability" required>
+                    <option value="" disabled selected>Select availability</option>
+                    <option value="Almost every day">Almost every day</option>
+                    <option value="A few times a week">A few times a week</option>
+                    <option value="Once a week">Once a week</option>
+                    <option value="Weekends only">Weekends only</option>
+                    <option value="Occasionally">Occasionally</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="timezone">What is your time zone? <span class="required">*</span></label>
+                <input type="text" id="timezone" name="Time Zone" placeholder="Example: GMT+2 / South Africa" maxlength="60" required>
+            </div>
+
+        </section>
+
+        <!-- SECTION 04 -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">04</div>
+                <div>
+                    <h2>Discord & Communication</h2>
+                    <p>How we'll keep in touch.</p>
+                </div>
+            </div>
+
+            <div class="discord-card">
+                <img src="DiscordLogo.png" alt="Discord">
+
+                <div>
+                    <h3>JayVon'z Voniverse 🌐</h3>
+                    <p>
+                        Our Discord server is where we organise communication
+                        and share production updates.
+                        <a href="https://discord.gg/CNKrHp4dJx" target="_blank" rel="noopener noreferrer">Join the server here.</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box blue-box">
+                <strong>Discord is required.</strong>
+                <p>
+                    Applicants must have an eligible Discord account.
+                    We use Discord to communicate about applications,
+                    production schedules, updates and projects.
+                    Make sure your username is entered correctly.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- SECTION 05 -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">05</div>
+                <div>
+                    <h2>Applicant Safety</h2>
+                    <p>Your safety and privacy matter.</p>
+                </div>
+            </div>
+
+            <div class="info-box warning-box">
+                <strong>Please read this carefully.</strong>
+                <p>
+                    JayVon Productions may involve applicants who are under 18.
+                    We want communication to remain respectful, appropriate
+                    and safe for everyone involved.
+                </p>
+            </div>
+
+            <ul class="safety-list">
+                <li>
+                    Keep production-related communication in the official
+                    JayVon Productions Discord server and its designated channels.
+                </li>
+
+                <li>
+                    Never share your password, home address, school name,
+                    phone number, financial information or private photographs.
+                </li>
+
+                <li>
+                    Nobody representing JayVon Productions should ask you
+                    for your Roblox password, Discord password or account access.
+                </li>
+
+                <li>
+                    Never send money or purchase anything to secure a position.
+                    Applying and participating are free.
+                </li>
+
+                <li>
+                    Do not feel pressured to join private calls, share personal
+                    information or do anything that makes you uncomfortable.
+                </li>
+
+                <li>
+                    Be careful with unfamiliar links, downloads and files.
+                    Do not download something just because someone claims
+                    it is needed for a production.
+                </li>
+
+                <li>
+                    If anyone makes you uncomfortable, asks for inappropriate
+                    content or behaves suspiciously, stop communicating,
+                    block or report them, and tell someone you trust.
+                </li>
+            </ul>
+
+            <p class="field-description" style="margin-top:18px;">
+                These guidelines apply to everyone involved in our productions.
+                Being part of a project does not mean you have to share private
+                details or do anything that makes you uncomfortable.
+            </p>
+
+        </section>
+
+        <!-- SECTION 06 -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">06</div>
+                <div>
+                    <h2>Parent & Guardian Awareness</h2>
+                    <p>Keeping things open and transparent.</p>
+                </div>
+            </div>
+
+            <p style="color:#aaa; font-size:13px; line-height:1.9;">
+                Applicants under the age of 18 are encouraged to ensure that
+                a parent or guardian is aware of their involvement in
+                JayVon Productions.
+                <br><br>
+                Parents and guardians are welcome to review our safety
+                guidelines and contact us if they have any questions,
+                concerns or would like further information.
+                <br><br>
+                JayVon Productions is committed to maintaining a safe,
+                respectful and transparent environment for everyone involved.
+            </p>
+
+        </section>
+
+        <!-- SECTION 07 -->
+
+        <section class="form-section">
+
+            <div class="section-heading">
+                <div class="section-number">07</div>
+                <div>
+                    <h2>Final Confirmation</h2>
+                    <p>Please confirm the following before submitting.</p>
+                </div>
+            </div>
+
+            <div class="check-list">
+
+                <label class="check-item">
+                    <input type="checkbox" name="Information Accuracy" value="Confirmed" required>
+                    <span>
+                        I confirm that the information I provided is accurate
+                        to the best of my knowledge.
+                    </span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" name="Unpaid Participation" value="Confirmed" required>
+                    <span>
+                        I understand that all positions and participation
+                        are currently unpaid and that I will never be charged
+                        a fee to apply or participate.
+                    </span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" name="Discord Requirement" value="Confirmed" required>
+                    <span>
+                        I understand that Discord is required for communication
+                        and that I must meet Discord's minimum age requirement
+                        in my country.
+                    </span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" name="Safety Guidelines" value="Confirmed" required>
+                    <span>
+                        I have read and understood the Applicant Safety guidelines.
+                    </span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" name="Parent Guardian Awareness" value="Confirmed" required>
+                    <span>
+                        I have read the Parent & Guardian Awareness section.
+                    </span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" name="Privacy" value="Confirmed" required>
+                    <span>
+                        I understand that my information will be used to review
+                        my application and communicate with me about it.
+                        It will not be published as part of my application.
+                    </span>
+                </label>
+
+                <label class="check-item">
+                    <input type="checkbox" name="Application Decision" value="Confirmed" required>
+                    <span>
+                        I understand that submitting an application does not
+                        guarantee acceptance or a position.
+                    </span>
+                </label>
+
+            </div>
+
+        </section>
+
+        <button type="submit" class="submit-button" id="submitButton">
+            Submit Application →
+        </button>
+
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+    </form>
+
+</main>
+
+<footer>
+    <p>© 2026 JayVon Productions. All rights reserved.</p>
+    <p>
+        Questions?
+        <a href="mailto:contactjayvon@gmail.com">Contact us</a>
+    </p>
+    <p>
+        <a href="index.html">Home</a> ·
+        <a href="about.html">About Us</a>
+    </p>
+</footer>
+
+<script>
+
+// ======================================
+// COUNTRY LIST
+// ======================================
+
+const countries = [
+    "Afghanistan","Albania","Algeria","Andorra","Angola",
+    "Antigua and Barbuda","Argentina","Armenia","Australia","Austria",
+    "Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
+    "Belarus","Belgium","Belize","Benin","Bhutan","Bolivia",
+    "Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria",
+    "Burkina Faso","Burundi","Cambodia","Cameroon","Canada",
+    "Cape Verde","Central African Republic","Chad","Chile","China",
+    "Colombia","Comoros","Costa Rica","Croatia","Cuba","Cyprus",
+    "Czech Republic","Democratic Republic of the Congo","Denmark",
+    "Djibouti","Dominica","Dominican Republic","Ecuador","Egypt",
+    "El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini",
+    "Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia",
+    "Germany","Ghana","Greece","Grenada","Guatemala","Guinea",
+    "Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland",
+    "India","Indonesia","Iran","Iraq","Ireland","Israel","Italy",
+    "Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya",
+    "Kiribati","Kosovo","Kuwait","Kyrgyzstan","Laos","Latvia",
+    "Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania",
+    "Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali",
+    "Malta","Marshall Islands","Mauritania","Mauritius","Mexico",
+    "Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco",
+    "Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands",
+    "New Zealand","Nicaragua","Niger","Nigeria","North Korea",
+    "North Macedonia","Norway","Oman","Pakistan","Palau","Palestine",
+    "Panama","Papua New Guinea","Paraguay","Peru","Philippines",
+    "Poland","Portugal","Qatar","Republic of the Congo","Romania",
+    "Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia",
+    "Saint Vincent and the Grenadines","Samoa","San Marino",
+    "Sao Tome and Principe","Saudi Arabia","Senegal","Serbia",
+    "Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia",
+    "Solomon Islands","Somalia","South Africa","South Korea",
+    "South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden",
+    "Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand",
+    "Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia",
+    "Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine",
+    "United Arab Emirates","United Kingdom","United States",
+    "Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela",
+    "Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+const countrySelect = document.getElementById("country");
+
+countries.sort().forEach(country => {
+    const option = document.createElement("option");
+    option.value = country;
+    option.textContent = country;
+    countrySelect.appendChild(option);
+});
+
+
+// ======================================
+// AGE-BASED POSITION OPTIONS
+// ======================================
+
+const ageInput = document.getElementById("age");
+const positionSelect = document.getElementById("position");
+const roleNote = document.getElementById("roleNote");
+
+function updateRoleOptions() {
+
+    const age = Number(ageInput.value);
+
+    const validAge =
+        ageInput.value !== "" &&
+        Number.isInteger(age) &&
+        age >= 13 &&
+        age <= 100;
+
+    const options = positionSelect.querySelectorAll("option");
+
+    options.forEach(option => {
+        if (option.value !== "") {
+            option.disabled = !validAge || age < 15;
+        }
+    });
+
+    if (!validAge || age < 15) {
+
+        positionSelect.value = "";
+
+        roleNote.textContent = validAge
+            ? "The available positions currently require applicants to be at least 15. You can still apply, but these positions are not available at your age."
+            : "Enter your age above to see which positions are available to you. All listed positions require applicants to be at least 15.";
+
+    } else {
+
+        roleNote.textContent =
+            "You're eligible to select one of the available positions. All positions are currently unpaid.";
+
+    }
+}
+
+ageInput.addEventListener("input", updateRoleOptions);
+
+
+// ======================================
+// WRITTEN ANSWER VALIDATION
+// ======================================
+
+function validateWrittenAnswer(value) {
+
+    const text = value.trim().toLowerCase();
+
+    if (text.length < 25) return false;
+
+    if (/(.)\1{4,}/i.test(text)) return false;
+
+    const words = text.split(/\s+/);
+
+    if (words.length < 4) return false;
+
+    const uniqueWords = new Set(words);
+
+    if (words.length >= 6 && uniqueWords.size / words.length < 0.35) {
+        return false;
+    }
+
+    if (!/[aeiou]/i.test(text)) return false;
+
+    return true;
+}
+
+
+// ======================================
+// FORM SUBMISSION
+// ======================================
+
+const form = document.getElementById("applicationForm");
+const submitButton = document.getElementById("submitButton");
+const formMessage = document.getElementById("formMessage");
+
+// Replace with your actual Formspree endpoint.
+const FORM_ENDPOINT = "YOUR_FORMSPREE_ENDPOINT";
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    formMessage.className = "form-message";
+    formMessage.textContent = "";
+
+    if (document.getElementById("_gotcha").value !== "") {
+        return;
+    }
+
+    const age = Number(ageInput.value);
+
+    if (!Number.isInteger(age) || age < 13 || age > 100) {
+        showError("You must be at least 13 years old to apply.");
+        ageInput.focus();
+        return;
+    }
+
+    if (age < 15) {
+        showError("The positions currently listed on this application require applicants to be at least 15.");
+        positionSelect.focus();
+        return;
+    }
+
+    const roblox = document.getElementById("roblox").value.trim();
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(roblox)) {
+        showError("Please enter a valid Roblox username.");
+        document.getElementById("roblox").focus();
+        return;
+    }
+
+    const discord = document.getElementById("discord").value.trim();
+
+    if (!/^[a-zA-Z0-9_.]{2,32}$/.test(discord)) {
+        showError("Please enter a valid Discord username. Do not enter your display name or password.");
+        document.getElementById("discord").focus();
+        return;
+    }
+
+    const position = positionSelect.value;
+
+    if (!["Cameraman", "Editor", "Writer"].includes(position)) {
+        showError("Please select an available position.");
+        positionSelect.focus();
+        return;
+    }
+
+    const writtenFields = ["skills", "reason", "details"];
+
+    for (const id of writtenFields) {
+
+        const field = document.getElementById(id);
+
+        if (!validateWrittenAnswer(field.value)) {
+            showError("Please provide a little more detail in each written answer.");
+            field.focus();
+            return;
+        }
+    }
+
+    if (FORM_ENDPOINT === "YOUR_FORMSPREE_ENDPOINT") {
+        showError("The application form has not been connected yet. Please try again later.");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try {
+
+        const response = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        if (response.ok) {
+
+            form.reset();
+            updateRoleOptions();
+
+            formMessage.className = "form-message success";
+            formMessage.textContent =
+                "Your application has been submitted successfully! Thank you for your interest in JayVon Productions. Please keep an eye on Discord for any updates.";
+
+            submitButton.textContent = "Application Submitted";
+
+        } else {
+
+            throw new Error("Submission failed.");
+
+        }
+
+    } catch (error) {
+
+        showError("Something went wrong while submitting your application. Please try again later.");
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Application →";
+
+    }
+
+});
+
+function showError(message) {
+
+    formMessage.className = "form-message error";
+    formMessage.textContent = message;
+
+    formMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
